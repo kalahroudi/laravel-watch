@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Watch AI</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#0B0D12}
+a{color:#A99BFF;text-decoration:none}a:hover{color:#C9BFFF}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+</style>
+</helmet>
+<div style="min-height: 1060px; background: #0B0D12; color: #E6E8EE; font-family: Inter, system-ui, sans-serif; font-size: 14px; padding: 24px 32px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px;">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px;">
+<a href="Main.dc.html" style="font-size: 13px;">← Dashboard</a>
+<h1 style="margin: 0; font-size: 22px; font-weight: 600;">Laravel AI</h1>
+<span style="color: #9097A6; font-size: 13px;">Monitors every <span class="mono">laravel/ai</span> agent, prompt, tool call and embedding — and powers Ask Watch</span>
+</header>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start;">
+<section aria-label="Ask Watch" style="flex: 1 1 460px; min-width: 0; background: #14122A; border: 1px solid #2E2A55; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 14px;">
+<div style="display: flex; align-items: center; gap: 10px;">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A99BFF" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"></path></svg>
+<h2 style="margin: 0; font-size: 15px; font-weight: 600; color: #C9BFFF;">Ask Watch</h2>
+<span style="margin-left: auto; font-size: 12px; color: #9097A6;" class="mono">tools: query_events · get_trace · get_issue</span>
+</div>
+<div style="align-self: flex-end; max-width: 85%; background: #2A2550; border-radius: 12px 12px 2px 12px; padding: 10px 14px;">Why did checkout get slow yesterday afternoon?</div>
+<div style="max-width: 92%; display: flex; flex-direction: column; gap: 8px;">
+<div class="mono" style="font-size: 12px; color: #9097A6;">→ query_events(type: request, route: POST /checkout, since: -24h, group: deploy)</div>
+<div class="mono" style="font-size: 12px; color: #9097A6;">→ get_trace(01JDX4…9QK)</div>
+<div style="background: #12151C; border: 1px solid #232733; border-radius: 12px 12px 12px 2px; padding: 12px 14px; line-height: 1.6; color: #C8CCD6;">P95 for <span class="mono">POST /checkout</span> went from 1.74s to 2.41s at 15:02, the moment deploy <span class="mono">a91f3c2</span> shipped. That deploy added <span class="mono">items</span> to <span class="mono">OrderResource</span>, which now runs one query per item (avg 412). Eager-load <span class="mono">items.product</span> in <span class="mono">CheckoutController@store</span>. <a href="Trace.dc.html">See slowest trace</a> · <a href="Issues.dc.html">ACM-170</a></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px;">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="3"><button type="button" style="background: transparent; color: #C9BFFF; border: 1px solid #3D3675; border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 13px; min-height: 32px; cursor: pointer;">{{c}}</button></sc-for>
+</div>
+<div style="display: flex; gap: 8px;">
+<label for="ask" style="position: absolute; left: -9999px;">Ask a question about your app</label>
+<input id="ask" placeholder="Ask about requests, jobs, errors, costs…" style="flex: 1; min-width: 0; background: #0B0D12; border: 1px solid #3D3675; color: #E6E8EE; border-radius: 8px; padding: 11px 12px; font: inherit;">
+<button type="button" style="background: #8B7CF6; color: #0B0D12; border: 0; border-radius: 8px; padding: 0 16px; font: inherit; font-weight: 600; min-height: 44px; cursor: pointer;">Ask</button>
+</div>
+</section>
+
+<section aria-label="AI usage" style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 14px;">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px;">
+<sc-for list="{{stats}}" as="s" hint-placeholder-count="4">
+<div style="background: #12151C; border: 1px solid #232733; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 12px; color: #9097A6; text-transform: uppercase; letter-spacing: 0.05em;">{{s.k}}</span><span style="font-size: 22px; font-weight: 600;">{{s.v}}</span><span style="font-size: 12px; color: #9097A6;">{{s.d}}</span></div>
+</sc-for>
+</div>
+<div style="background: #12151C; border: 1px solid #232733; border-radius: 12px; padding: 18px;">
+<h2 style="margin: 0 0 10px; font-size: 15px; font-weight: 600;">Agents</h2>
+<div style="overflow-x: auto;">
+<table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+<thead><tr style="color: #9097A6; text-align: left;"><th style="padding: 8px 6px; font-weight: 500;">Agent</th><th style="padding: 8px 6px; font-weight: 500;">Model</th><th style="padding: 8px 6px; font-weight: 500; text-align: right;">Calls</th><th style="padding: 8px 6px; font-weight: 500; text-align: right;">Tokens in/out</th><th style="padding: 8px 6px; font-weight: 500; text-align: right;">P95</th><th style="padding: 8px 6px; font-weight: 500; text-align: right;">Cost</th><th style="padding: 8px 6px; font-weight: 500; text-align: right;">Errors</th></tr></thead>
+<tbody>
+<sc-for list="{{agents}}" as="a" hint-placeholder-count="5">
+<tr style="border-top: 1px solid #1F2430;"><td style="padding: 9px 6px;" class="mono">{{a.n}}</td><td style="padding: 9px 6px; color: #9097A6;" class="mono">{{a.m}}</td><td style="padding: 9px 6px; text-align: right;">{{a.c}}</td><td style="padding: 9px 6px; text-align: right;">{{a.t}}</td><td style="padding: 9px 6px; text-align: right;">{{a.p}}</td><td style="padding: 9px 6px; text-align: right;">{{a.cost}}</td><td style="{{a.eStyle}}">{{a.e}}</td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</div>
+<div style="background: #12151C; border: 1px solid #232733; border-radius: 12px; padding: 18px;">
+<h2 style="margin: 0 0 10px; font-size: 15px; font-weight: 600;">Daily spend vs budget ($40/day)</h2>
+<div style="height: 120px; display: flex; align-items: flex-end; gap: 6px; border-bottom: 1px dashed #F59E0B;" role="img" aria-label="Daily AI spend for the last 14 days against a 40 dollar budget">
+<sc-for list="{{spend}}" as="b" hint-placeholder-count="14"><div style="{{b}}"></div></sc-for>
+</div>
+</div>
+</section>
+</div>
+
+<section aria-label="Install" style="background: #12151C; border: 1px solid #232733; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 10px;">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600;">Install in any Laravel app</h2>
+<pre class="mono" style="margin: 0; background: #0B0D12; border: 1px solid #2A3040; border-radius: 8px; padding: 14px; font-size: 12.5px; line-height: 1.7; overflow-x: auto; color: #C8CCD6;">composer require acme/watch
+php artisan watch:install      # config, migrations, Reverb channel, dashboard route
+php artisan watch:agent        # buffers events and ships them in batches</pre>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1060}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const chips = ['Summarise the last deploy', 'Which jobs fail most?', 'Most expensive AI agent this week'];
+    const stats = [ { k: 'AI calls', v: '27.4k', d: '24h' }, { k: 'Tokens', v: '41.2M', d: '38.9M in · 2.3M out' }, { k: 'Spend', v: '$31.80', d: '79% of daily budget' }, { k: 'Failures', v: '0.6%', d: 'mostly rate limits' } ];
+    const ok = 'padding:9px 6px;text-align:right;color:#9097A6;', bad = 'padding:9px 6px;text-align:right;color:#F87171;';
+    const agents = [
+      { n: 'SupportReplyAgent', m: 'claude-sonnet-5-5', c: '9.8k', t: '22.1M / 1.4M', p: '3.9s', cost: '$18.20', e: '12', eStyle: ok },
+      { n: 'FraudCheckAgent', m: 'claude-haiku-5-5', c: '14.1k', t: '9.0M / 0.3M', p: '420ms', cost: '$4.10', e: '61', eStyle: bad },
+      { n: 'ProductEmbeddings', m: 'text-embedding', c: '2.9k', t: '6.4M / —', p: '180ms', cost: '$0.60', e: '0', eStyle: ok },
+      { n: 'Watch\\TriageAgent', m: 'claude-sonnet-5-5', c: '412', t: '1.2M / 0.4M', p: '6.1s', cost: '$6.30', e: '1', eStyle: ok },
+      { n: 'Watch\\DigestAgent', m: 'claude-haiku-5-5', c: '24', t: '0.4M / 0.1M', p: '2.2s', cost: '$0.40', e: '0', eStyle: ok }
+    ];
+    const vals = [22, 25, 19, 28, 31, 30, 27, 33, 36, 29, 34, 38, 44, 32];
+    const spend = vals.map(v => 'flex:1 1 0;border-radius:3px 3px 0 0;height:' + Math.round(v / 48 * 100) + '%;background:' + (v > 40 ? '#F59E0B' : '#8B7CF6') + ';');
+    return { chips, stats, agents, spend };
+  }
+}
+</script>
+</body>
+</html>

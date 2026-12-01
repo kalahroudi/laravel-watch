@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Watch issues</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#0B0D12}
+a{color:#A99BFF;text-decoration:none}a:hover{color:#C9BFFF}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+</style>
+</helmet>
+<div style="min-height: 1180px; background: #0B0D12; color: #E6E8EE; font-family: Inter, system-ui, sans-serif; font-size: 14px; padding: 24px 32px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px;">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px;">
+<a href="Main.dc.html" style="font-size: 13px;">← Dashboard</a>
+<h1 style="margin: 0; font-size: 22px; font-weight: 600;">Issues</h1>
+<div style="margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px;">
+<label for="q" style="position: absolute; left: -9999px;">Search issues</label>
+<input id="q" placeholder="Search issues, routes, exceptions…" style="background: #12151C; border: 1px solid #2A3040; color: #E6E8EE; border-radius: 8px; padding: 9px 12px; font: inherit; width: 280px; max-width: 100%;">
+<select aria-label="Status" style="background: #12151C; border: 1px solid #2A3040; color: #E6E8EE; border-radius: 8px; padding: 9px 10px; font: inherit;"><option>Open</option><option>Resolved</option><option>Ignored</option></select>
+<select aria-label="Type" style="background: #12151C; border: 1px solid #2A3040; color: #E6E8EE; border-radius: 8px; padding: 9px 10px; font: inherit;"><option>All types</option><option>Exception</option><option>Performance</option><option>Job</option><option>Query</option></select>
+</div>
+</header>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start;">
+<section aria-label="Issue list" style="flex: 1 1 400px; min-width: 0; background: #12151C; border: 1px solid #232733; border-radius: 12px; overflow: hidden;">
+<sc-for list="{{list}}" as="i" hint-placeholder-count="8">
+<button type="button" onClick="{{i.pick}}" style="{{i.rowStyle}}">
+<div style="display: flex; align-items: center; gap: 8px;">
+<span class="mono" style="font-size: 12px; color: #9097A6;">{{i.id}}</span>
+<span style="{{i.tagStyle}}">{{i.type}}</span>
+<span style="margin-left: auto; font-size: 12px; color: #9097A6;">{{i.when}}</span>
+</div>
+<div style="text-align: left; font-size: 14px; line-height: 1.4;">{{i.title}}</div>
+<div style="display: flex; gap: 14px; font-size: 12px; color: #9097A6;"><span>{{i.events}} events</span><span>{{i.users}} users</span><span>{{i.assignee}}</span></div>
+</button>
+</sc-for>
+</section>
+
+<section aria-label="Issue detail" style="flex: 2 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 14px;">
+<div style="background: #12151C; border: 1px solid #232733; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 12px;">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+<span class="mono" style="color: #9097A6;">{{sel.id}}</span><span style="{{sel.tagStyle}}">{{sel.type}}</span>
+<div style="margin-left: auto; display: flex; gap: 8px;">
+<select aria-label="Assignee" style="background: #161A22; border: 1px solid #2A3040; color: #E6E8EE; border-radius: 8px; padding: 8px 10px; font: inherit;"><option>Assign: Sara K.</option><option>Unassigned</option></select>
+<select aria-label="Priority" style="background: #161A22; border: 1px solid #2A3040; color: #E6E8EE; border-radius: 8px; padding: 8px 10px; font: inherit;"><option>High priority</option><option>Medium</option><option>Low</option></select>
+<button type="button" style="background: #8B7CF6; color: #0B0D12; border: 0; border-radius: 8px; padding: 8px 14px; font: inherit; font-weight: 600; min-height: 36px; cursor: pointer;">Resolve</button>
+</div>
+</div>
+<h2 style="margin: 0; font-size: 19px; font-weight: 600; line-height: 1.35;">{{sel.title}}</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 18px; font-size: 13px; color: #9097A6;"><span>First seen 3 days ago</span><span>Last seen {{sel.when}}</span><span>{{sel.events}} events</span><span>{{sel.users}} users</span><span class="mono">{{sel.where}}</span></div>
+<div style="height: 48px; display: flex; align-items: flex-end; gap: 2px;" role="img" aria-label="Occurrences over the last 7 days">
+<sc-for list="{{spark}}" as="h" hint-placeholder-count="56"><div style="{{h}}"></div></sc-for>
+</div>
+</div>
+
+<div style="background: #14122A; border: 1px solid #2E2A55; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 10px;">
+<div style="display: flex; align-items: center; gap: 10px;">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A99BFF" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"></path></svg>
+<h3 style="margin: 0; font-size: 15px; font-weight: 600; color: #C9BFFF;">AI root-cause analysis</h3>
+<span style="margin-left: auto; font-size: 12px; color: #9097A6;" class="mono">TriageAgent · claude-sonnet-5-5 · 1.9k tokens</span>
+</div>
+<p style="margin: 0; line-height: 1.6; color: #C8CCD6;">{{sel.ai}}</p>
+<pre class="mono" style="margin: 0; background: #0B0D12; border: 1px solid #2A3040; border-radius: 8px; padding: 14px; font-size: 12.5px; line-height: 1.6; overflow-x: auto; color: #C8CCD6;">{{sel.fix}}</pre>
+<div style="display: flex; flex-wrap: wrap; gap: 8px;">
+<button type="button" style="background: #2A2550; color: #E6E8EE; border: 1px solid #3D3675; border-radius: 8px; padding: 8px 14px; font: inherit; min-height: 36px; cursor: pointer;">Copy fix</button>
+<button type="button" style="background: #2A2550; color: #E6E8EE; border: 1px solid #3D3675; border-radius: 8px; padding: 8px 14px; font: inherit; min-height: 36px; cursor: pointer;">Send to Boost / MCP</button>
+<button type="button" style="background: transparent; color: #C8CCD6; border: 1px solid #2A3040; border-radius: 8px; padding: 8px 14px; font: inherit; min-height: 36px; cursor: pointer;">Regenerate</button>
+</div>
+</div>
+
+<div style="background: #12151C; border: 1px solid #232733; border-radius: 12px; padding: 20px;">
+<h3 style="margin: 0 0 10px; font-size: 15px; font-weight: 600;">Stack trace</h3>
+<sc-for list="{{frames}}" as="f" hint-placeholder-count="5">
+<div style="{{f.style}}"><span class="mono" style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{f.fn}}</span><span class="mono" style="color: #9097A6; font-size: 12px;">{{f.at}}</span></div>
+</sc-for>
+</div>
+
+<div style="background: #12151C; border: 1px solid #232733; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 12px;">
+<h3 style="margin: 0; font-size: 15px; font-weight: 600;">Activity</h3>
+<div style="font-size: 13px; color: #9097A6;">Watch opened this issue · alert sent to #ops-alerts (Slack) and on-call (mail)</div>
+<div style="font-size: 13px;"><span style="font-weight: 600;">Sara K.</span> <span style="color: #9097A6;">· 1h ago</span><div style="color: #C8CCD6; margin-top: 4px;">Reproduced locally — happens when two tabs submit checkout at once.</div></div>
+<label for="c" style="font-size: 12px; color: #9097A6;">Add a comment</label>
+<textarea id="c" rows="2" style="background: #0B0D12; border: 1px solid #2A3040; color: #E6E8EE; border-radius: 8px; padding: 10px; font: inherit; resize: vertical;"></textarea>
+</div>
+</section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { sel: 0 }; }
+  renderVals() {
+    const tag = (c, bg) => 'font-size:11px;font-weight:600;padding:2px 7px;border-radius:5px;color:' + c + ';background:' + bg + ';';
+    const T = { EXCEPTION: tag('#FCA5A5','#3A1D22'), PERF: tag('#FCD34D','#3A2E12'), JOB: tag('#C9BFFF','#241F45'), QUERY: tag('#93C5FD','#16263F') };
+    const data = [
+      { id: 'ACM-171', type: 'EXCEPTION', title: 'QueryException: Duplicate entry for key orders.reference', when: '2m ago', events: '1,402', users: 214, assignee: 'Sara K.', where: 'POST /checkout',
+        ai: 'Two concurrent checkout submissions generate the same order reference because CreateOrder reads MAX(reference) outside a transaction. 92% of occurrences share a session with a second request < 300 ms earlier. Wrap creation in a transaction with a lock, or generate references from a ULID.',
+        fix: '// app/Actions/CreateOrder.php\n- $ref = Order::max(\'reference\') + 1;\n- $order = Order::create([... \'reference\' => $ref]);\n+ $order = DB::transaction(fn () => Order::create([\n+     ...,\n+     \'reference\' => (string) Str::ulid(),\n+ ]));' },
+      { id: 'ACM-170', type: 'PERF', title: 'POST /checkout exceeded 2,000 ms threshold', when: '4m ago', events: '3,118', users: 1032, assignee: 'Unassigned', where: 'POST /checkout',
+        ai: 'Duration regressed after deploy a91f3c2. 71% of the time is spent in 412 queries against order_items issued from OrderResource::toArray — an N+1 introduced when the items relation was added to the resource.',
+        fix: '// app/Http/Controllers/CheckoutController.php\n- $order = Order::find($id);\n+ $order = Order::with(\'items.product\')->find($id);' },
+      { id: 'ACM-168', type: 'EXCEPTION', title: 'RequestException: Stripe 429 Too Many Requests', when: '9m ago', events: '612', users: 88, assignee: 'Ali R.', where: 'SyncInventoryJob',
+        ai: 'Outgoing requests to api.stripe.com burst to 140/s when inventory:sync dispatches 5k jobs at once. Add a RateLimited middleware to the job and retry with backoff.',
+        fix: 'public function middleware(): array\n{\n    return [new RateLimited(\'stripe\')];\n}\n\npublic function backoff(): array { return [5, 30, 120]; }' },
+      { id: 'ACM-166', type: 'JOB', title: 'SyncInventoryJob failed after 3 attempts', when: '12m ago', events: '204', users: 0, assignee: 'Ali R.', where: 'queue: inventory',
+        ai: 'Grouped with ACM-168: every failed attempt ends with the same Stripe 429. Resolving ACM-168 should resolve this issue.', fix: 'Related issue: ACM-168' },
+      { id: 'ACM-161', type: 'QUERY', title: 'N+1 detected: order_items (412 queries/request)', when: '1h ago', events: '18.2k', users: 0, assignee: 'Sara K.', where: 'OrderResource', ai: 'Same root cause as ACM-170.', fix: 'Related issue: ACM-170' },
+      { id: 'ACM-158', type: 'EXCEPTION', title: 'ModelNotFoundException: No query results for model [Product] 99812', when: '3h ago', events: '41', users: 33, assignee: 'Unassigned', where: 'GET /products/{product}', ai: 'Links from an old newsletter point to deleted products. Consider a 410 response or a redirect.', fix: 'Route::missing(fn () => redirect()->route(\'products.index\'));' }
+    ];
+    const s = this.state.sel;
+    const list = data.map((d, i) => Object.assign({}, d, { tagStyle: T[d.type], pick: () => this.setState({ sel: i }),
+      rowStyle: 'display:flex;flex-direction:column;gap:6px;width:100%;padding:14px 16px;border:0;border-bottom:1px solid #1F2430;font:inherit;color:#E6E8EE;cursor:pointer;text-align:left;' + (i === s ? 'background:#1B1F2A;box-shadow:inset 3px 0 0 #8B7CF6;' : 'background:transparent;') }));
+    const sel = list[s];
+    const spark = Array.from({ length: 56 }, (_, i) => 'flex:1 1 0;border-radius:2px;background:' + (i > 44 ? '#F87171' : '#3A4152') + ';height:' + (8 + ((i * (s + 3) * 7) % 30) + (i > 44 ? 30 : 0)) + '%;');
+    const fr = (fn, at, app) => ({ fn, at, style: 'display:flex;gap:12px;align-items:center;padding:7px 10px;border-radius:6px;font-size:13px;' + (app ? 'background:#1B1F2A;color:#E6E8EE;' : 'color:#9097A6;') });
+    const frames = [
+      fr('App\\Actions\\CreateOrder::handle()', 'app/Actions/CreateOrder.php:42', true),
+      fr('App\\Http\\Controllers\\CheckoutController::store()', 'app/Http/Controllers/CheckoutController.php:31', true),
+      fr('Illuminate\\Database\\Eloquent\\Builder::create()', 'vendor/laravel/framework/…/Builder.php:1104', false),
+      fr('Illuminate\\Database\\Connection::runQueryCallback()', 'vendor/laravel/framework/…/Connection.php:822', false),
+      fr('Illuminate\\Routing\\Pipeline::then()', 'vendor/laravel/framework/…/Pipeline.php:144', false)
+    ];
+    return { list, sel, spark, frames };
+  }
+}
+</script>
+</body>
+</html>

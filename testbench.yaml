@@ -1,0 +1,32 @@
+laravel: '@testbench'
+
+env:
+  WATCH_AI_DAILY_BUDGET: 2
+  CACHE_STORE: file
+
+providers:
+  - Kalahroudi\Watch\WatchServiceProvider
+  - Workbench\App\Providers\WorkbenchServiceProvider
+
+seeders: false
+
+workbench:
+  start: /watch
+  install: true
+  health: false
+  discovers:
+    web: true
+    api: false
+    commands: true
+    components: false
+    factories: false
+    views: false
+  build:
+    - create-sqlite-db
+    - migrate-fresh
+    - 'db:seed':
+        '--class': 'Workbench\Database\Seeders\DatabaseSeeder'
+  sync:
+    - from: storage
+      to: workbench/storage
+      reverse: true

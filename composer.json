@@ -1,0 +1,77 @@
+{
+    "name": "kalahroudi/laravel-watch",
+    "description": "Self-hosted monitoring for Laravel: records everything the app does, turns failures and slow paths into issues, ships a live dashboard.",
+    "keywords": [
+        "laravel",
+        "watch",
+        "monitoring",
+        "observability",
+        "issues",
+        "dashboard"
+    ],
+    "license": "MIT",
+    "type": "library",
+    "authors": [
+        {
+            "name": "Kalahroudi"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "illuminate/support": "^13.0",
+        "illuminate/database": "^13.0",
+        "livewire/livewire": "^4.4",
+        "laravel/ai": "^1.4"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^11.0",
+        "pestphp/pest": "^5.3",
+        "pestphp/pest-plugin-laravel": "^5.0"
+    },
+    "suggest": {
+        "laravel/reverb": "^1.14 Required for live dashboard updates"
+    },
+    "autoload": {
+        "psr-4": {
+            "Kalahroudi\\Watch\\": "src/",
+            "Kalahroudi\\Watch\\Tests\\": "tests/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Workbench\\App\\": "workbench/app/",
+            "Workbench\\Database\\Seeders\\": "workbench/database/seeders/"
+        }
+    },
+    "scripts": {
+        "test": "@php vendor/bin/pest",
+        "build": [
+            "@php vendor/bin/testbench workbench:build"
+        ],
+        "serve": [
+            "@php vendor/bin/testbench workbench:build",
+            "@php vendor/bin/testbench serve"
+        ],
+        "post-autoload-dump": [
+            "@php vendor/bin/testbench package:discover --ansi"
+        ]
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Kalahroudi\\Watch\\WatchServiceProvider"
+            ],
+            "aliases": {
+                "Watch": "Kalahroudi\\Watch\\Facades\\Watch"
+            }
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Watch request trace</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#0B0D12}
+a{color:#A99BFF;text-decoration:none}a:hover{color:#C9BFFF}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+</style>
+</helmet>
+<div style="min-height: 1060px; background: #0B0D12; color: #E6E8EE; font-family: Inter, system-ui, sans-serif; font-size: 14px; padding: 24px 32px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px;">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px;">
+<a href="Main.dc.html" style="font-size: 13px;">← Requests</a>
+<span style="font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 5px; background: #3A1D22; color: #FCA5A5;">500</span>
+<h1 class="mono" style="margin: 0; font-size: 20px; font-weight: 500;">POST /checkout</h1>
+<span style="color: #9097A6; font-size: 13px;">Dec 1, 14:32:11.204 UTC · trace 01JDX4…9QK</span>
+</header>
+
+<section aria-label="Request summary" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px;">
+<sc-for list="{{facts}}" as="f" hint-placeholder-count="6">
+<div style="background: #12151C; border: 1px solid #232733; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 12px; color: #9097A6;">{{f.k}}</span><span class="mono" style="font-size: 14px;">{{f.v}}</span></div>
+</sc-for>
+</section>
+
+<section aria-label="Timeline" style="background: #12151C; border: 1px solid #232733; border-radius: 12px; padding: 18px; overflow-x: auto;">
+<div style="min-width: 900px;">
+<div style="display: grid; grid-template-columns: 340px 1fr 80px; gap: 12px; color: #9097A6; font-size: 11px; padding-bottom: 8px; border-bottom: 1px solid #232733;" class="mono">
+<span>EVENT</span>
+<div style="display: flex; justify-content: space-between;"><span>0ms</span><span>600ms</span><span>1.2s</span><span>1.8s</span><span>2.41s</span></div>
+<span style="text-align: right;">DURATION</span>
+</div>
+<sc-for list="{{spans}}" as="s" hint-placeholder-count="14">
+<div style="display: grid; grid-template-columns: 340px 1fr 80px; gap: 12px; align-items: center; padding: 6px 0; border-bottom: 1px solid #1A1E28;">
+<div style="display: flex; align-items: center; gap: 8px; min-width: 0;"><span style="{{s.kindStyle}}">{{s.kind}}</span><span class="mono" style="{{s.labelStyle}}">{{s.label}}</span></div>
+<div style="position: relative; height: 14px;"><div style="{{s.bar}}"></div></div>
+<span class="mono" style="text-align: right; font-size: 12px; color: #C8CCD6;">{{s.dur}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 16px;">
+<section aria-label="Exception" style="background: #12151C; border: 1px solid #3A1D22; border-radius: 12px; padding: 18px;">
+<h2 style="margin: 0 0 8px; font-size: 15px; font-weight: 600; color: #FCA5A5;">Unhandled exception</h2>
+<div class="mono" style="font-size: 13px; line-height: 1.6;">Illuminate\Database\QueryException<br>SQLSTATE[23000]: Duplicate entry 'ORD-88421' for key 'orders.reference'</div>
+<a href="Issues.dc.html" style="display: inline-block; margin-top: 10px; font-size: 13px;">Open issue ACM-171 →</a>
+</section>
+<section aria-label="Logs" style="background: #12151C; border: 1px solid #232733; border-radius: 12px; padding: 18px;">
+<h2 style="margin: 0 0 8px; font-size: 15px; font-weight: 600;">Logs in this request</h2>
+<sc-for list="{{logs}}" as="l" hint-placeholder-count="3">
+<div class="mono" style="display: flex; gap: 10px; font-size: 12.5px; padding: 5px 0;"><span style="color: #9097A6;">{{l.t}}</span><span style="{{l.lvlStyle}}">{{l.lvl}}</span><span style="color: #C8CCD6;">{{l.msg}}</span></div>
+</sc-for>
+</section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1060}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const total = 2410;
+    const K = { REQUEST: ['#E6E8EE','#2A2F3D'], STAGE: ['#C8CCD6','#1C212C'], QUERY: ['#93C5FD','#16263F'], CACHE: ['#6EE7B7','#12302A'], HTTP: ['#FCD34D','#3A2E12'], JOB: ['#C9BFFF','#241F45'], AI: ['#F0ABFC','#3A1C3F'], EXCEPTION: ['#FCA5A5','#3A1D22'], MAIL: ['#FDBA74','#3A2414'] };
+    const barC = { REQUEST: '#4B5263', STAGE: '#353B4A', QUERY: '#3B82F6', CACHE: '#10B981', HTTP: '#F59E0B', JOB: '#8B7CF6', AI: '#D946EF', EXCEPTION: '#EF4444', MAIL: '#F97316' };
+    const raw = [
+      ['REQUEST', 'POST /checkout', 0, 2410, 0], ['STAGE', 'bootstrap', 0, 38, 1], ['STAGE', 'middleware', 38, 54, 1],
+      ['CACHE', 'hit  cart:9d6f…', 92, 1, 2], ['QUERY', 'select * from users where id = ?', 96, 3, 2],
+      ['STAGE', 'controller  CheckoutController@store', 104, 2280, 1],
+      ['QUERY', 'select * from order_items where order_id = ?  ×412', 110, 1420, 2],
+      ['HTTP', 'POST api.stripe.com/v1/payment_intents', 1540, 412, 2],
+      ['AI', 'FraudCheckAgent · claude-haiku-5-5 · 640 tok', 1960, 280, 2],
+      ['QUERY', 'insert into orders (reference, …) values (?, …)', 2246, 22, 2],
+      ['EXCEPTION', 'QueryException 23000', 2268, 2, 2],
+      ['JOB', 'queued  SendOrderReceipt → emails', 2272, 2, 2],
+      ['STAGE', 'render exception', 2384, 14, 1], ['STAGE', 'terminating', 2398, 12, 1]
+    ];
+    const spans = raw.map(r => {
+      const left = (r[2] / total * 100).toFixed(2), width = Math.max(0.3, r[3] / total * 100).toFixed(2);
+      return { kind: r[0], label: r[1], dur: r[3] >= 1000 ? (r[3] / 1000).toFixed(2) + 's' : r[3] + 'ms',
+        kindStyle: 'font-size:10px;font-weight:600;padding:2px 6px;border-radius:4px;flex:none;letter-spacing:0.03em;color:' + K[r[0]][0] + ';background:' + K[r[0]][1] + ';',
+        labelStyle: 'font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:' + (r[4] * 14) + 'px;color:#C8CCD6;',
+        bar: 'position:absolute;top:2px;height:10px;border-radius:3px;left:' + left + '%;width:' + width + '%;min-width:3px;background:' + barC[r[0]] + ';' };
+    });
+    const facts = [ { k: 'Duration', v: '2.41s' }, { k: 'Queries', v: '418 · 1.46s' }, { k: 'Peak memory', v: '84 MB' }, { k: 'User', v: '#4244 sara@…' }, { k: 'Server', v: 'web-3 · eu-west' }, { k: 'Deploy', v: 'a91f3c2' } ];
+    const lv = c => 'font-weight:600;color:' + c + ';';
+    const logs = [ { t: '+0.110s', lvl: 'INFO', lvlStyle: lv('#93C5FD'), msg: 'Checkout started for cart 9d6f…' }, { t: '+1.952s', lvl: 'WARN', lvlStyle: lv('#FCD34D'), msg: 'Fraud score 0.41 for order draft' }, { t: '+2.268s', lvl: 'ERROR', lvlStyle: lv('#FCA5A5'), msg: 'Duplicate entry ORD-88421' } ];
+    return { spans, facts, logs };
+  }
+}
+</script>
+</body>
+</html>

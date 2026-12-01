@@ -1,0 +1,5 @@
+vendor/
+.watchlogs/
+.phpunit.cache/
+composer.lock
+workbench/storage
